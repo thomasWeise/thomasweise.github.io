@@ -10,7 +10,6 @@ last_modified_at: 2026-03-16
 Several facets of my research work can also be accessed from the following profiles.
 
 - [Google Scholar](http://scholar.google.com/citations?user=rT9StgcAAAAJ)
-- [KipHub Scholarly](https://www.kiphub.com/author/666223137bda79841927fc0d)
 - [DBLP](https://dblp.org/pid/38/1046)
 - [ResearchGate](https://www.researchgate.net/profile/Thomas-Weise-3)
 - ORCID:&nbsp;[0000-0002-9687-8509](https://orcid.org/0000-0002-9687-8509)
@@ -21,3 +20,4 @@ Several facets of my research work can also be accessed from the following profi
 - [arXiv](https://arxiv.org/a/0000-0002-9687-8509.html)
 - [SemanticScholar](https://www.semanticscholar.org/author/8950208)
 - [GP Bibliography](http://gpbib.cs.ucl.ac.uk/gp-html/ThomasWeise.html)
+- [LABSCOPE](https://sc.panda985.com/author/?id=A5010827013)

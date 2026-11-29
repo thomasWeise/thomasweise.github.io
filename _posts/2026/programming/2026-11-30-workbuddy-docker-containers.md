@@ -1,0 +1,229 @@
+---
+title: "WorkBuddy in Docker Containers"
+date: 2026-11-30
+last_modified_at: 2026-11-30
+tags: ["linux", "bash", "docker", "ai" ]
+toc: true
+use_math: true
+images: ["workbuddy_sign_in_1", "workbuddy_sign_in_2", "workbuddy_sign_in_3", "workbuddy_sign_in_4", "workbuddy_sign_in_5", "workbuddy_sign_in_6", "workbuddy_sign_in_7", "workbuddy_example_1", "workbuddy_example_2", "workbuddy_example_3", "workbuddy_example_4", "workbuddy_example_5", "workbuddy_cs_example_01", "workbuddy_cs_example_02", "workbuddy_cs_example_03", "workbuddy_cs_example_04", "workbuddy_cs_example_05", "workbuddy_cs_example_06", "workbuddy_cs_example_07", "workbuddy_cs_example_08", "workbuddy_cs_example_09", "workbuddy_cs_example_10", "workbuddy_cs_example_11", "workbuddy_cs_example_12", "workbuddy_cs_example_13", "workbuddy_cs_example_14", "workbuddy_cs_example_15", "workbuddy_cs_example_16", "workbuddy_cs_example_17", "workbuddy_cs_example_18", "workbuddy_cs_example_19"]
+---
+
+[WorkBuddy](https://www.workbuddy.cn) is a versatile {% include taglink.liquid tag="ai" %} agent.
+I made two [dockerized](https://www.docker.com) images, [one](/workbuddy_plain) containing the [plain agent](/workbuddy_plain) and [one](/workbuddy_cs) with a [computer science toolchain](/workbuddy_cs).
+Here I [show how](#33-using-the-workbuddy-cs-image) we can use the latter one to do a mathematical proof, write a [Python](/programmingWithPython) programm showing a corresponding plot, then include the proof and the plot into a LaTeX document and compile it to PDF.
+It is surprising how much one can achieve with just a few instructions written in plain English.
+The only thing you need to run this is an installation of [Docker](https://www.docker.com) on a [Ubuntu](https://ubuntu.com) or Ubuntu-compatible {% include taglink.liquid tag="linux" %}&nbsp;(maybe some other [Debian](https://www.debian.org) derivatives work, too? I am not sure.). 
+
+
+## 1. Background
+Most of my students and colleagues use Microsoft Windows and, if they use [WorkBuddy](https://www.workbuddy.cn), install and use it under this OS.
+However, cudos to [Tencent](https://www.tencent.com):
+You can actually install WorkBuddy under different {% include taglink.liquid tag="linux" %} variants, including [Ubuntu](https://ubuntu.com).
+Installing it may be a bit tricky, though, you may first need to download the `deb` file etc.&nbsp;([here](/workbuddy_plain/workbuddy_download.sh) is a [script](/workbuddy_plain/workbuddy_download.sh) for that, if you do not want to use our simple image).
+In Linux, WorkBuddy will then run in a Chrome sandbox.
+Depending on what tasks you want it to do, you may need to install different standard software packages.
+
+Here we choose a different way:
+We can put it into a [Docker](https://www.docker.com) container.
+We can then run this container, e.g., in [rootless Docker]({%- post_url 2026/programming/2026-11-17-installing-rootless-docker-on-ubuntu-in-china -%}).
+This has two advantages:
+
+1. The only data that the {% include taglink.liquid tag="ai" %} agent can see and change directly are what is on the screen&nbsp;(to which it needs access to show its own window) and what is in a single directory that we mount into the container.
+   The agent runs in a sandbox executed by a non-root user inside a Docker container which runs in a (ideally non-root) Docker daemon.
+   This offers multiple layers of protection against errors.
+   That being said, we had to weaken the *inner* sandbox a little bit as [explained in the documentation](/workbuddy_plain) to make it work in the graphics environment&hellip;
+2. We can provide a containerized installation with many tools in a consistent setup.
+   This setup is separate from our original system.
+   So if we need to install many things and link systems together in a complex way, this all is part of the image.
+   Even complex setups cannot soup over into your actual systems' configuration.
+   The image is created via a [GitHub action](https://docs.github.com/en/actions) every time when I update it.
+   You don't need to do anything.
+
+Such an image only needs to be downloaded once.
+This happens when you run it for the first time.
+After that, you have a complete WorkBuddy installation ready, isolated from your system and with many useful tools pre-installed.
+Here, I want to introduce two such WorkBuddy images:
+
+- [`workbuddy_plain`](/workbuddy_plain)
+- [`workbuddy_cs`](/workbuddy_cs)
+
+The first one, [`workbuddy_plain`](/workbuddy_plain), is just a plain WorkBuddy installation.
+It does not have additional tools, but it works.
+I mainly want to offer this as a base image.
+On top of this image, we can build images that offer extended setups and tools.
+
+With [`workbuddy_cs`](/workbuddy_cs), for example, I plugged together a setup that should be able to write code in different programming languages ranging from [Python](/programmingWithPython) over `C` and `Rust` to `Java`.
+It also can create and prove theorems using [Lean](https://lean-lang.org) with a cached [mathlib4](https://github.com/leanprover-community/mathlib4).
+It also can write LaTeX documents and compile them to PDFs using its internal [TeX Live](https://tug.org/texlive).
+Finally, it has some additional tools just for good measures, such as some graphics programs and [LibreOffice](https://www.libreoffice.org).
+
+At least this is the current state, maybe some of these tools will actually be useless while others may be needed &mdash; in which case, I will simply adapt the image.
+The point is:
+With a single Docker pull, you get a self-contained setup of WorkBuddy with a wide range of tools for computer science.
+You do not need to work your way through setting them up by yourself.
+
+This is even more useful if you are inside of Mainland China:
+Both images can be compiled in China without problems as well, because I am using official domestic mirrors wherever possible.
+&hellip;which may save more complex setup fiddling work.
+
+
+## 2. Running the Containers
+First, you need a Docker installation.
+I recommend going with [rootless Docker]({%- post_url 2026/programming/2026-11-17-installing-rootless-docker-on-ubuntu-in-china -%}).
+In the linked [post]({%- post_url 2026/programming/2026-11-17-installing-rootless-docker-on-ubuntu-in-china -%}), I describe how rootless Docker can be installed &mdash; in a China-compliant way, using domestic mirrors for repositories etc.
+
+### 2.1. Running via Scripts
+After you have that, the easiest way to run the containers is via the provided scripts.
+For the plain WorkBuddy, you can download [`workbuddy_plain_run.sh`](/workbuddy_plain/workbuddy_plain_run.sh).
+For the tool chain for computer science, you would use [`workbuddy_cs_run.sh`](/workbuddy_cs/workbuddy_cs_run.sh) instead.
+These two scripts run the containers in such a way that WorkBuddy's persistent/session data is stored auto-created Docker volumes.
+
+Both scripts take three optional parameters:
+This script will take three optional parameters:
+
+- The directory to mount into WorkBuddy, by default `"/tmp/workbuddy"`.
+  This folder will be created if it does not exist.
+  You can point this to some folder with data in it that you want to share.
+  The default setting just uses a temporary folder, where nothing important should be in.
+  But you may also choose to mount a folder of a permanent nature.
+  This directory should have reading and writing permissions for the container.
+  The easiest way to do this is to `chmod 777 directory`.
+  The files created by WorkBuddy will have read permissions for you only, so you can tell it to give all files read/write permissions for everyone.
+- The version of the image to run, by default `"latest"`
+- The mode of the image to use.
+  By default, this uses the image [`ghcr.io/thomasweise/workbuddy_cs`](https://github.com/thomasWeise/workbuddy_cs/pkgs/container/workbuddy_cs) from the GitHub package repository.
+  If you set this to `"local"`, then you can also run a Docker image that you built locally.
+
+
+### 2.2. Running by Hand
+Alternatively, you can also run the containers by hand.
+**Unlike using the [script](#21-running-via-scripts), this may not offer persistent storage of workspace/configuration data.**
+In their core, both scripts of them have the following commands:
+
+```bash
+xhost +local:docker
+
+docker run -it --rm \
+  --name workbuddy \
+  --network host \
+  --cap-add SYS_ADMIN \
+  -e DISPLAY=$DISPLAY \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  -v /path/to/folder/you/want/to/mount/into/image:/home/user/workbuddy-data \
+  -v /etc/localtime:/etc/localtime:ro \
+  -v /etc/timezone:/etc/timezone:ro \
+  "ghcr.io/thomasweise/XXXIMAGEXXXX:latest"
+```
+
+Here, `XXXIMAGEXXXX` has to be replaced with either [`workbuddy_plain`](/workbuddy_plain)  or [`workbuddy_cs`](/workbuddy_cs) .
+`/path/to/folder/you/want/to/mount/into/image` is a path to a directory that you want to mount into the image.
+This way, you can share data directly with the container.
+This directory should not point to anything important.
+Maybe it could be an empty temporary folder or something.
+Ideally, you should have done something like `chmod 777 /path/to/folder/you/want/to/mount/into/image` beforehand, to ensure that the container can also write this folder.
+
+The command provides the Docker container with access to your screen, which is necessary because otherwise it cannot show its window.
+It also gives it your current system time.
+
+**Notice:** This simple execution command does **not** take care of storing WorkBuddy's session/history/configuration data in additional volumes.
+These data are stored a writable layer of the container.
+If you move to another version of our images, that data will be lost.
+The scripts should be able to save the data properly and consistently.
+They should enable to move to new versions of the image without problems.
+
+
+## 3. Using the Containers
+After you have started the container as described above, a WorkBuddy window will pop up.
+After a login, you can use it to execute tasks.
+It will automatically choose a suitable model running in the cloud for the language processing, while the actual tools used to execute the tasks are running on your computer, inside the container.
+
+
+### 3.1. Logging In
+When you start the container, you first need to log in.
+This works the same for both images.
+For this, you should ideally have a [WeChat](https://www.wechat.com/en) account.
+You would then follow the steps listed below.
+
+{% include image.liquid src="/workbuddy_plain/images/workbuddy_sign_in_1.png" caption='The log in window appears. You click "Sign in" in the login screen.' id="workbuddy_sign_in_1" border="yes" %}
+{% include image.liquid src="/workbuddy_plain/images/workbuddy_sign_in_2.png" caption="After the click, it may take a second until the container-internal browser pops up." id="workbuddy_sign_in_2" border="yes" %}
+{% include image.liquid src="/workbuddy_plain/images/workbuddy_sign_in_3.png" caption="It shows you a WeChat confirmation QR-code&nbsp;(here blotted out by the gray rectangle)." id="workbuddy_sign_in_3" border="yes" %}
+{% include image.liquid src="/workbuddy_plain/images/workbuddy_sign_in_4.png" caption="Using WeChat on your phone, you scan this QR code&hellip;" id="workbuddy_sign_in_4" border="yes" %}
+{% include image.liquid src="/workbuddy_plain/images/workbuddy_sign_in_5.png" caption="&hellip;and allow it to use your information." id="workbuddy_sign_in_5" border="yes" %}
+{% include image.liquid src="/workbuddy_plain/images/workbuddy_sign_in_6.png" caption="The browser will change to a confirmation. After the browser content has changed, you can close it." id="workbuddy_sign_in_6" border="yes" %}
+{% include image.liquid src="/workbuddy_plain/images/workbuddy_sign_in_7.png" caption="You are now logged into WorkBuddy." id="workbuddy_sign_in_7" border="yes" %}
+
+If, for some reason, the login via the container-internal browser does not work, you can copy the login URL via the button in the WorkBuddy startup window.
+You can paste it into your system's own web browser and complete the procedure.
+Either way, you may need to wait a few seconds to let the login complete.
+
+
+### 3.2. Using WorkBuddy
+After the login has been succeeded, you can now use WorkBuddy.
+This example works the same for both images.
+
+{% include image.liquid src="/workbuddy_plain/images/workbuddy_example_1.png" caption="Here I instruct WorkBuddy to create a simple Python file, run it, store its output in the mounted folder, and set all permissions to the generated files so that I can edit them." id="workbuddy_example_1" border="yes" %}
+{% include image.liquid src="/workbuddy_plain/images/workbuddy_example_2.png" caption="WorkBuddy begins to work." id="workbuddy_example_2" border="yes" %}
+{% include image.liquid src="/workbuddy_plain/images/workbuddy_example_3.png" caption="It shows me the contents of the file it created." id="workbuddy_example_3" border="yes" %}
+{% include image.liquid src="/workbuddy_plain/images/workbuddy_example_4.png" caption="And it explains what it did." id="workbuddy_example_4" border="yes" %}
+{% include image.liquid src="/workbuddy_plain/images/workbuddy_example_5.png" caption="And the files appear indeed in the mounted folder." id="workbuddy_example_5" border="yes" %}
+
+
+### 3.3. Using the WorkBuddy CS Image
+Now let's do a more advanced example, for which you need the (bigger) [`workbuddy_cs`](/workbuddy_cs) image.
+Only this image has the full computer science toolchain installed.
+We will ask WorkBuddy to prove that $1+x <= \exp{x}$ for all&nbsp;$x\in\mathbb{R}$.
+We will ask it to draw the two functions into a diagram next to each other.
+We will ask it put all the proof, description, maths, artifacts, and plots into one LaTeX document and compile it to PDF.
+
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_01.png" caption="We tell WorkBuddy to store all the artifacts into the folder that we mounted into its container. Then we give it the task to do the proof. For this, we advise it to use <a href='https://lean-lang.org'>Lean</a>, which is pre-installed in the image." id="workbuddy_cs_example_01" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_02.png" caption="WorkBuddy does this quickly. The text on the right-hand side is the Lean output, telling us that everything is OK. The Lean proof is in file <a href='/workbuddy_cs/images/proof.lean'>proof.lean</a>." id="workbuddy_cs_example_02" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_03.png" caption="It has created both files." id="workbuddy_cs_example_03" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_04.png" caption="I can see both files in the mounted folder." id="workbuddy_cs_example_04" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_05.png" caption="This is the content of the Lean file The Lean proof is in file <a href='/workbuddy_cs/images/proof.lean'>proof.lean</a>.." id="workbuddy_cs_example_05" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_06.png" caption="And here we have the output of the proof checker in file <a href='/workbuddy_cs/images/proof_results.txt'>proof_results.txt</a>." id="workbuddy_cs_example_06" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_07.png" caption="Now I instruct WorkBuddy to create a Python program plotting the two functions into one diagram. The diagram is to be stored as PDF file." id="workbuddy_cs_example_07" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_08.png" caption="It completes the task and also presents me with the <a href='/workbuddy_cs/images/plot.pdf'>diagram</a>." id="workbuddy_cs_example_08" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_09.png" caption="Both the <a href='/workbuddy_cs/images/plot.py'>Python script</a> and the <a href='/workbuddy_cs/images/plot.pdf'>PDF</a> it generates appear inside the mounted folder." id="workbuddy_cs_example_09" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_10.png" caption="The <a href='/workbuddy_cs/images/plot.py'>Python script</a> looks quite reasonable." id="workbuddy_cs_example_10" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_11.png" caption="Now I ask WorkBuddy to write a summary document in LaTeX. I instruct it to include and explain everything that was done and to compile the LaTeX to PDF." id="workbuddy_cs_example_11" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_12.png" caption="It even realizes the limitations of some LaTeX packages&hellip;" id="workbuddy_cs_example_12" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_13.png" caption="It creates the <a href='/workbuddy_cs/images/summary.tex'>LaTeX document</a> and presents me with the <a href='/workbuddy_cs/summary.pdf'>compiled result</a>." id="workbuddy_cs_example_13" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_14.png" caption="Here are all the files that were generated during this session." id="workbuddy_cs_example_14" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_15.png" caption="This is the front page of the <a href='/workbuddy_cs/summary.pdf'>generated document</a>." id="workbuddy_cs_example_15" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_16.png" caption="A part of page 2 of the <a href='/workbuddy_cs/summary.pdf'>generated document</a>." id="workbuddy_cs_example_16" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_17.png" caption="A part of page 2 and 3 of the <a href='/workbuddy_cs/summary.pdf'>generated document</a>." id="workbuddy_cs_example_17" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_18.png" caption="A part of page 3 of the <a href='/workbuddy_cs/summary.pdf'>generated document</a>." id="workbuddy_cs_example_18" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_19.png" caption="The last page of the <a href='/workbuddy_cs/summary.pdf'>generated document</a>." id="workbuddy_cs_example_19" border="yes" %}
+
+
+During the course of the example, WorkBuddy created the following files:
+
+- [proof.lean](/workbuddy_cs/images/proof.lean)
+- [proof_results.txt](/workbuddy_cs/images/proof_results.txt)
+- [plot.py](/workbuddy_cs/images/plot.py)
+- [plot.pdf](/workbuddy_cs/images/plot.pdf)
+- [summary.tex](/workbuddy_cs/images/summary.tex)
+- [summary.pdf](/workbuddy_cs/images/summary.pdf)
+
+If you read [summary.pdf](/workbuddy_cs/images/summary.pdf), you will find that the proof that it created does make sense.
+All the files are of surprisingly high quality.
+
+During creating these files, no additional tools needed to be installed.
+WorkBuddy found all the necessities on its system.
+
+
+## 4. Summary
+With [`workbuddy_plain`](/workbuddy_plain), I created a Docker container with a plain WorkBuddy setup.
+With [`workbuddy_cs`](/workbuddy_cs), I built a computer science pipeline on top of that.
+In our [proof of concept example](#33-using-the-workbuddy-cs-image), we can see that quite a few things are already possible with this setup.  
+
+Both of these projects are still in an early stage.
+I have not really done anything with {% include taglink.liquid tag="ai" %} yet.
+In the future, tools may be added to or removed from [`workbuddy_cs`](/workbuddy_cs).
+I will probably have to modify and improve the containers in many ways in the future.
+
+Or maybe I will drop the project altogether if it does not turn out as useful as I think it will.
+Either way, we now have two working setups for WorkBuddy.
+And both of these projects are freely and openly available on GitHub.
+They can serve as blueprint for other projects.
+Nice.
