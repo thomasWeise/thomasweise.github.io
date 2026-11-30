@@ -19,7 +19,7 @@ It is surprising how much one can achieve with just a few instructions written i
 The only software you need to have installed in order to run this is an installation of [Docker]({%- post_url 2026/programming/2026-11-17-installing-rootless-docker-on-ubuntu-in-china -%}) on a [Ubuntu](https://ubuntu.com) or Ubuntu-compatible {% include taglink.liquid tag="linux" %}&nbsp;(other [Debian](https://www.debian.org) derivatives should work, too, but I am not sure).
 You can then download and execute the container via the runner script, e.g., [`workbuddy_cs_run.sh`](/workbuddy_cs/workbuddy_cs_run.sh) for the computer science tool chain, and you are ready to go.
 
-**This project is not affiliated with or supported by Tencent or WorkBuddy.**
+**This project is not affiliated with or supported by Tencent or WorkBuddy. Unofficial Docker image; not endorsed or supported by Tencent or WorkBuddy.**
 
 
 ## 1. Background
