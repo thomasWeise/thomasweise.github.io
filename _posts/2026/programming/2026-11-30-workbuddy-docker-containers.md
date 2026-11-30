@@ -9,10 +9,15 @@ images: ["workbuddy_sign_in_1", "workbuddy_sign_in_2", "workbuddy_sign_in_3", "w
 ---
 
 [WorkBuddy](https://www.workbuddy.cn) is a versatile {% include taglink.liquid tag="ai" %} agent.
-I made two [dockerized](https://www.docker.com) images, [one](/workbuddy_plain) containing the [plain agent](/workbuddy_plain) and [one](/workbuddy_cs) with a [computer science toolchain](/workbuddy_cs).
-Here I [show how](#33-using-the-workbuddy-cs-image) we can use the latter one to do a mathematical proof, write a [Python](/programmingWithPython) programm showing a corresponding plot, then include the proof and the plot into a LaTeX document and compile it to PDF.
+It may be intented mainly for work and office stuff, but it can be used for almost arbitrary tasks.
+Here I present two [dockerized](https://www.docker.com) images, [one](/workbuddy_plain) containing the [plain agent](/workbuddy_plain) and [one](/workbuddy_cs) with a [computer science toolchain](/workbuddy_cs).
+Putting WorkBuddy into a Docker container has two advantages:
+*(1)*&nbsp;You can run it in isolation from your system, while still having full access to its features and GUI.
+*(2)*&nbsp;You can use a pre-defined setup with different pre-configured tool chains installed and ready-to-use in one container, without the need to do complex setup and installation processes on your own system.
+I will [show how](#33-using-the-workbuddy-cs-image) we can use the container with the computer science tool chain to do a mathematical proof, write a [Python](/programmingWithPython) programm showing a corresponding plot, then include the proof and the plot into a LaTeX document and compile it to PDF.
 It is surprising how much one can achieve with just a few instructions written in plain English.
-The only thing you need to run this is an installation of [Docker](https://www.docker.com) on a [Ubuntu](https://ubuntu.com) or Ubuntu-compatible {% include taglink.liquid tag="linux" %}&nbsp;(maybe some other [Debian](https://www.debian.org) derivatives work, too? I am not sure.). 
+The only software you need to have installed in order to run this is an installation of [Docker](https://www.docker.com) on a [Ubuntu](https://ubuntu.com) or Ubuntu-compatible {% include taglink.liquid tag="linux" %}&nbsp;(maybe some other [Debian](https://www.debian.org) derivatives work, too? I am not sure.).
+You can then download and execute the container via the runner script, e.g., [`workbuddy_cs_run.sh`](/workbuddy_cs/workbuddy_cs_run.sh) for the computer science tool chain, and you are ready to go.
 
 
 ## 1. Background
