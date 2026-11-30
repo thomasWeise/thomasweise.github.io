@@ -19,7 +19,7 @@ The only thing you need to run this is an installation of [Docker](https://www.d
 Most of my students and colleagues use Microsoft Windows and, if they use [WorkBuddy](https://www.workbuddy.cn), install and use it under this OS.
 However, cudos to [Tencent](https://www.tencent.com):
 You can actually install WorkBuddy under different {% include taglink.liquid tag="linux" %} variants, including [Ubuntu](https://ubuntu.com).
-Installing it may be a bit tricky, though, you may first need to download the `deb` file etc.&nbsp;([here](/workbuddy_plain/workbuddy_download.sh) is a [script](/workbuddy_plain/workbuddy_download.sh) for that, if you do not want to use our simple image).
+Installing it may be a bit tricky, though, you may first need to download the `deb` file etc.&nbsp;(by the way, [here](/workbuddy_plain/workbuddy_download.sh) is a [script](/workbuddy_plain/workbuddy_download.sh) for that, if you do not want to use our images).
 In Linux, WorkBuddy will then run in a Chrome sandbox.
 Depending on what tasks you want it to do, you may need to install different standard software packages.
 
@@ -28,7 +28,7 @@ We can put it into a [Docker](https://www.docker.com) container.
 We can then run this container, e.g., in [rootless Docker]({%- post_url 2026/programming/2026-11-17-installing-rootless-docker-on-ubuntu-in-china -%}).
 This has two advantages:
 
-1. The only data that the {% include taglink.liquid tag="ai" %} agent can see and change directly are what is on the screen&nbsp;(to which it needs access to show its own window) and what is in a single directory that we mount into the container.
+1. The only data that the {% include taglink.liquid tag="ai" %} agent can see and change directly are what is on the screen&nbsp;(to which it needs access in order to show its own window) and what is in a single directory that we mount into the container.
    The agent runs in a sandbox executed by a non-root user inside a Docker container which runs in a (ideally non-root) Docker daemon.
    This offers multiple layers of protection against errors.
    That being said, we had to weaken the *inner* sandbox a little bit as [explained in the documentation](/workbuddy_plain) to make it work in the graphics environment&hellip;
@@ -76,7 +76,7 @@ In the linked [post]({%- post_url 2026/programming/2026-11-17-installing-rootles
 After you have that, the easiest way to run the containers is via the provided scripts.
 For the plain WorkBuddy, you can download [`workbuddy_plain_run.sh`](/workbuddy_plain/workbuddy_plain_run.sh).
 For the tool chain for computer science, you would use [`workbuddy_cs_run.sh`](/workbuddy_cs/workbuddy_cs_run.sh) instead.
-These two scripts run the containers in such a way that WorkBuddy's persistent/session data is stored auto-created Docker volumes.
+These two scripts run the containers in such a way that WorkBuddy's persistent/session data is stored in auto-created Docker volumes.
 
 Both scripts take three optional parameters:
 This script will take three optional parameters:
@@ -91,7 +91,7 @@ This script will take three optional parameters:
   The files created by WorkBuddy will have read permissions for you only, so you can tell it to give all files read/write permissions for everyone.
 - The version of the image to run, by default `"latest"`
 - The mode of the image to use.
-  By default, this uses the image [`ghcr.io/thomasweise/workbuddy_cs`](https://github.com/thomasWeise/workbuddy_cs/pkgs/container/workbuddy_cs) from the GitHub package repository.
+  By default, this uses the corresponding image from the GitHub package registry.
   If you set this to `"local"`, then you can also run a Docker image that you built locally.
 
 
@@ -144,7 +144,7 @@ This works the same for both images.
 For this, you should ideally have a [WeChat](https://www.wechat.com/en) account.
 You would then follow the steps listed below.
 
-{% include image.liquid src="/workbuddy_plain/images/workbuddy_sign_in_1.png" caption='The log in window appears. You click "Sign in" in the login screen.' id="workbuddy_sign_in_1" border="yes" %}
+{% include image.liquid src="/workbuddy_plain/images/workbuddy_sign_in_1.png" caption="The log in window appears. You click 'Sign in' in the login screen." id="workbuddy_sign_in_1" border="yes" %}
 {% include image.liquid src="/workbuddy_plain/images/workbuddy_sign_in_2.png" caption="After the click, it may take a second until the container-internal browser pops up." id="workbuddy_sign_in_2" border="yes" %}
 {% include image.liquid src="/workbuddy_plain/images/workbuddy_sign_in_3.png" caption="It shows you a WeChat confirmation QR-code&nbsp;(here blotted out by the gray rectangle)." id="workbuddy_sign_in_3" border="yes" %}
 {% include image.liquid src="/workbuddy_plain/images/workbuddy_sign_in_4.png" caption="Using WeChat on your phone, you scan this QR code&hellip;" id="workbuddy_sign_in_4" border="yes" %}
@@ -171,7 +171,7 @@ This example works the same for both images.
 ### 3.3. Using the WorkBuddy CS Image
 Now let's do a more advanced example, for which you need the (bigger) [`workbuddy_cs`](/workbuddy_cs) image.
 Only this image has the full computer science toolchain installed.
-We will ask WorkBuddy to prove that $1+x <= \exp{x}$ for all&nbsp;$x\in\mathbb{R}$.
+We will ask WorkBuddy to prove that $1+x \leq \exp{x}$ for all&nbsp;$x\in\mathbb{R}$.
 We will ask it to draw the two functions into a diagram next to each other.
 We will ask it put all the proof, description, maths, artifacts, and plots into one LaTeX document and compile it to PDF.
 
