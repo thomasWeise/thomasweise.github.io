@@ -14,39 +14,58 @@ Here I present two dockerized images, one containing the [plain agent](/workbudd
 Putting WorkBuddy into a Docker container has two advantages:
 *(1)*&nbsp;You can run it in isolation from your system, while still having full access to its features and GUI.
 *(2)*&nbsp;You can use a pre-defined setup with different pre-configured tool chains installed and ready-to-use in one container, without the need to do complex setup and installation processes on your own system.
-I will [show how](#33-using-the-workbuddy-cs-image) we can use the container with the computer science tool chain to do a mathematical proof, write a [Python](/programmingWithPython) programm showing a corresponding plot, then include the proof and the plot into a LaTeX document and compile it to PDF.
+I will [show how](#33-using-the-workbuddy-cs-image) we can use the container with the computer science tool chain to do a mathematical proof, write a Python programm showing a corresponding plot, then include the proof and the plot into a LaTeX document and compile it to PDF.
 It is surprising how much one can achieve with just a few instructions written in plain English.
 The only software you need to have installed in order to run this is an installation of [Docker]({%- post_url 2026/programming/2026-11-17-installing-rootless-docker-on-ubuntu-in-china -%}) on a [Ubuntu](https://ubuntu.com) or Ubuntu-compatible {% include taglink.liquid tag="linux" %}&nbsp;(other [Debian](https://www.debian.org) derivatives should work, too, but I am not sure).
 You can then download and execute the container via the runner script, e.g., [`workbuddy_cs_run.sh`](/workbuddy_cs/workbuddy_cs_run.sh) for the computer science tool chain, and you are ready to go.
 
 
 ## 1. Background
-Most of my students and colleagues use Microsoft Windows and, if they use [WorkBuddy](https://www.workbuddy.cn), install and use it under this OS.
-However, cudos to [Tencent](https://www.tencent.com):
-You can actually install WorkBuddy under different {% include taglink.liquid tag="linux" %} variants, including [Ubuntu](https://ubuntu.com).
-Installing it may be a bit tricky, though, you may first need to download the `deb` file etc.&nbsp;(by the way, [here](/workbuddy_plain/workbuddy_download.sh) is a [script](/workbuddy_plain/workbuddy_download.sh) for that, if you do not want to use our images).
-In Linux, WorkBuddy will then run in a Chrome sandbox.
-Depending on what tasks you want it to do, you may need to install different standard software packages.
+With [WorkBuddy](https://www.workbuddy.cn), [Tencent](https://www.tencent.com) offers a strong and versatile {% include taglink.liquid tag="ai" %} agent that can be used for many different tasks.
+I think it is quite cool that they also offer a [Debian `.deb`](https://www.debian.org/doc/manuals/debian-faq/pkg-basics.en.html) package.
+With it, you can install WorkBuddy under different {% include taglink.liquid tag="linux" %} variants, including [Ubuntu](https://ubuntu.com).
+It is a bit tricky to download and installation requires some prerequisites, but it works.
 
+
+### 1.1. WorkBuddy under Linux
+In Linux, WorkBuddy will then run in a Chrome sandbox.
+It can execute commands and perform tasks by launching more sandboxed processes.
+Depending on what tasks you want it to do, you would to install additional standard software packages.
+For example, if you want to compile [LaTeX](https://www.latex-project.org) documents, you could install [TeX Live](https://tug.org/texlive).
+If you want it to run [Java](https://www.java.com) programs, you would install an [OpenJDK](https://openjdk.org) and maybe [Maven](https://maven.apache.org) for package management. 
+
+
+### 1.2. WorkBuddy in a Docker Image: The Two Advantages
 Here we choose a different way:
-We can put it into a [Docker](https://www.docker.com) container.
+We put WorkBuddy into a [Docker](https://www.docker.com) container.
 We can then run this container, e.g., in [rootless Docker]({%- post_url 2026/programming/2026-11-17-installing-rootless-docker-on-ubuntu-in-china -%}).
 This has two advantages:
 
 1. The only data that the {% include taglink.liquid tag="ai" %} agent can see and change directly are what is on the screen&nbsp;(to which it needs access in order to show its own window) and what is in a single directory that we mount into the container.
    The agent runs in a sandbox executed by a non-root user inside a Docker container which runs in a (ideally non-root) Docker daemon.
    This offers multiple layers of protection against errors.
-   That being said, we had to weaken the *inner* sandbox a little bit as [explained in the documentation](/workbuddy_plain) to make it work in the graphics environment&hellip;
+   (That being said, we had to weaken the *inner* sandbox a little bit as [explained in the documentation](/workbuddy_plain) to make it work in the graphics environment, but there should still be a strong isolation from your system.)
 2. We can provide a containerized installation with many tools in a consistent setup.
    This setup is separate from our original system.
    So if we need to install many things and link systems together in a complex way, this all is part of the image.
-   Even complex setups cannot soup over into your actual systems' configuration.
+   Imagine that you need to set up maybe six or seven tools and then install packages for these tools via dedicated package managers, maybe configure mirrors, maybe set environment variables, maybe run activation scripts etc.
+   All of this would normally happen on your productive system, cluttering your normal setup with lots of intertwined stuff.
+   However, if we put all of this into an image, then you do not need to do any of that.
    The image is created via a [GitHub action](https://docs.github.com/en/actions) every time when I update it.
-   You don't need to do anything.
+   All the software is inside and it is consistent.
+   Even complex setups cannot soup over into your actual systems' configuration.
 
 Such an image only needs to be downloaded once.
-This happens when you run it for the first time.
+This happens automatically when you run it for the first time.
 After that, you have a complete WorkBuddy installation ready, isolated from your system and with many useful tools pre-installed.
+
+This is even more useful if you are inside of Mainland China:
+Both images can be compiled in China without problems as well, because I am using official domestic mirrors wherever possible.
+&hellip;which may save more complex setup fiddling work.
+In other words, I already have pre-configured official domestic mirrors for the tools inside the image, at least as far as I deem appropriate or necessary.
+
+
+### 1.3. Our Two Images
 Here, I want to introduce two such WorkBuddy images:
 
 - [`workbuddy_plain`](/workbuddy_plain)
@@ -67,21 +86,22 @@ The point is:
 With a single Docker pull, you get a self-contained setup of WorkBuddy with a wide range of tools for computer science.
 You do not need to work your way through setting them up by yourself.
 
-This is even more useful if you are inside of Mainland China:
-Both images can be compiled in China without problems as well, because I am using official domestic mirrors wherever possible.
-&hellip;which may save more complex setup fiddling work.
-
 
 ## 2. Running the Containers
-First, you need a Docker installation.
+To run the containers, you need a [Docker](https://www.docker.com) installation.
 I recommend going with [rootless Docker]({%- post_url 2026/programming/2026-11-17-installing-rootless-docker-on-ubuntu-in-china -%}).
 In the linked [post]({%- post_url 2026/programming/2026-11-17-installing-rootless-docker-on-ubuntu-in-china -%}), I describe how rootless Docker can be installed &mdash; in a China-compliant way, using domestic mirrors for repositories etc.
+In such a setup, the Docker daemon and hence the containers run directly under your (or even a dedicated, isolated) user account.
+They have no `sudo` privileges, i.e., errors at least should not affect the internal host system configuration.
+But a normal Docker installation would do just as well.
+(Notice that you may need to run some of the scripts as `sudo` then.)
+
 
 ### 2.1. Running via Scripts
-After you have that, the easiest way to run the containers is via the provided scripts.
+After you have installed Docker, the easiest way to run the containers is via the provided scripts.
 For the plain WorkBuddy, you can download [`workbuddy_plain_run.sh`](/workbuddy_plain/workbuddy_plain_run.sh).
 For the tool chain for computer science, you would use [`workbuddy_cs_run.sh`](/workbuddy_cs/workbuddy_cs_run.sh) instead.
-These two scripts run the containers in such a way that WorkBuddy's persistent/session data is stored in auto-created Docker volumes.
+These two scripts download and run the containers in such a way that WorkBuddy's persistent/session data is stored in auto-created Docker volumes.
 
 Both scripts take three optional parameters:
 This script will take three optional parameters:
