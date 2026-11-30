@@ -17,4 +17,4 @@ This has two advantages:
 **(1)**&nbsp;We can keep the system isolated from the {% include taglink.liquid tag="ai" %} agent, thus minimizing potential problems.
 **(2)**&nbsp;By putting WorkBuddy into a container, we can develop images where all the software and tools that WorkBuddy needs are installed together in a consistent image.
 For example, in [`workbuddy_cs`](https://thomasweise.github.io/workbuddy_cs), we put a computer science pipeline on top this plain installation.
-Read more about this [here]({%- post_url 2026/programming/2026-11-29-workbuddy-docker-containers -%}).
+Read more about this [here]({%- post_url 2026/programming/2026-11-30-workbuddy-docker-containers -%}).

@@ -7,7 +7,7 @@ toc: false
 ---
 
 Recently, I wanted to install [Docker](https://www.docker.com) to run some processes isolated from my [Ubuntu](https://ubuntu.com) 26.04.1&nbsp;LTS {% include taglink.liquid tag="linux" %} system.
-(I wanted this because I tried to make some [Docker images]({%- post_url 2026/programming/2026-11-29-workbuddy-docker-containers -%}) for the {% include taglink.liquid tag="ai" %} agent [WorkBuddy]({%- post_url 2026/programming/2026-11-29-workbuddy-docker-containers -%}).)
+(I wanted this because I tried to make some [Docker images]({%- post_url 2026/programming/2026-11-30-workbuddy-docker-containers -%}) for the {% include taglink.liquid tag="ai" %} agent [WorkBuddy]({%- post_url 2026/programming/2026-11-30-workbuddy-docker-containers -%}).)
 Here you can find the necessary commands that I used to do this in [*rootless mode*](https://docs.docker.com/engine/security/rootless) along with instructions how to use the domestic Chinese package repository and registry mirrors.
 
 The first reason for making this setup is that I want to run Docker without `sudo` rights.
@@ -23,7 +23,7 @@ Therefore, I want to use China-domestic package repository and registry mirrors.
 This leads to much better performance.
 Also, the setup should be compliant with domestic requirements regarding system security.
 At least I hope that it is.
-This should make my other projects, such as the [WorkBuddy Docker Images]({%- post_url 2026/programming/2026-11-29-workbuddy-docker-containers -%})) I built compatible with Chinese systems security policies.
+This should make my other projects, such as the [WorkBuddy Docker Images]({%- post_url 2026/programming/2026-11-30-workbuddy-docker-containers -%})) I built compatible with Chinese systems security policies.
 At least I hope that it does.
 
 Here are the steps that I took in order to make this work.

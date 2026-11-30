@@ -20,4 +20,4 @@ the Java [OpenJDK](https://openjdk.org) and [Maven](https://maven.apache.org),
 [TeX Live](https://tug.org/texlive), [LibreOffice](https://www.libreoffice.org), [Inkscape](https://inkscape.org), [GIMP](https://www.gimp.org), [ImageMagick](https://imagemagick.org), [tesseract-ocr](https://tesseractocr.org), as well as
 [git](https://git-scm.com), [curl](https://curl.se), and [wget](https://www.gnu.org/software/wget).
 This should enable you to use the AI agent for quite a few useful computer science research tasks.
-Read more about this [here]({%- post_url 2026/programming/2026-11-29-workbuddy-docker-containers -%}).
+Read more about this [here]({%- post_url 2026/programming/2026-11-30-workbuddy-docker-containers -%}).
