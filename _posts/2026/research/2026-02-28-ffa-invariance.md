@@ -109,7 +109,7 @@ There are only three algorithms that have this strong invariance property:
 None of them are good optimization methods.
 But algorithms using FFA can, in some domains, deliver better solutions than their original, objective-guided host algorithms.
 
-Notice that, while we here explained this invariance property on the example of the FRLS, it will hold for *all* algorithms where the selection decision is guided purly by FFA.
+Notice that, while we here explained this invariance property on the example of the FRLS, it will hold for *all* algorithms where the selection decision is guided purely by FFA.
 You could plug it into an {% include taglink.liquid tag="EAs" tag_text="EA" %} or {% include taglink.liquid tag="MAs" tag_text="MA" %} or even {% include taglink.liquid tag="SA" %} &hellip; and they would become invariant under all injective transformations of the objective function value.
 
 ## Further Reading

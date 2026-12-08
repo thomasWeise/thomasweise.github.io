@@ -15,7 +15,7 @@ It may or may not be permitted to rotate them when packing them.
 Often, the goal is to use as few containers as possible.
 
 Cutting is very similar to packing, but now the goal is to cut objects of certain sizes from a substrate.
-Clearly, packing and cutting proglems can be transformed into each other.
+Clearly, packing and cutting problems can be transformed into each other.
 
 ## Publications
 {::nomarkdown}{%- assign papers=site.data.publications | where_exp: "item", "item.tags contains 'packing'" -%}{%- include publications.liquid papers=papers shorter=true -%}{:/}

@@ -22,7 +22,7 @@ It will create JPG images with the names `myDoc-00001.jpg`,  `myDoc-00002.jpg`, 
 `pdf2imgs.sh otherDoc.pdf 128 png X`, on the other hand, creates the folder `X` inside the current folder and places PNG images with the names `otherDoc-00001.png`, `otherDoc-00002.png`, and so on into it.
 Again, each image holds one page of `otherDoc.pdf` and having a resolution of 128&nbsp;dots per inch.
 
-[Here](https://thomasweise.github.io/scripts/linux/pdf2imgs.sh) you can download this script and the complete collection of my personal scripts is available [here](http://thomasweise.github.io/scripts/scripts.tar.xz).
+[Here](https://thomasweise.github.io/scripts/linux/pdf2imgs.sh) you can download this script and the complete collection of my personal scripts is available [here](https://thomasweise.github.io/scripts/scripts.tar.xz).
 
 {% highlight bash %}
 {{download https://thomasweise.github.io/scripts/linux/pdf2imgs.sh}}

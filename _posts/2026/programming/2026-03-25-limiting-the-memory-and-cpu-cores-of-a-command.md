@@ -25,7 +25,7 @@ It takes as parameters
 For example, `runWithLimits.sh 1 2M echo "Hello World!"` will run the program `echo` with parameter `Hello World!` on at most 1&nbsp;CPU core and permitting the program to use at most 2&nbsp;megabytes of memory.
 This will normally work, but if you try `runWithLimits.sh 1 2B echo "Hello World!"`, it will likely crash, because 2 bytes of memory are not enough even for `echo`&hellip;
 
-[Here](https://thomasweise.github.io/scripts/linux/runWithLimits.sh) you can download this script and the complete collection of my personal scripts is available [here](http://thomasweise.github.io/scripts/scripts.tar.xz).
+[Here](https://thomasweise.github.io/scripts/linux/runWithLimits.sh) you can download this script and the complete collection of my personal scripts is available [here](https://thomasweise.github.io/scripts/scripts.tar.xz).
 
 {% highlight bash %}
 {{download https://thomasweise.github.io/scripts/linux/runWithLimits.sh}}

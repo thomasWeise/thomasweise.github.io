@@ -30,7 +30,7 @@ A list of individuals&nbsp;(the population) is maintained and refined in an iter
 The objective function, a function which relates a cost or profit to a candidate solution, is usually called fitness function and in this context usually is subject to maximization.
 In the main loop of the algorithm, those strings that stand for candidate solutions of higher quality&nbsp;(with better objective values, i.e., higher fitness) are selected with a higher probability and those that represent bad solutions are&nbsp;(more likely) discarded.
 
-The selected individuals enter the so-called mating pool and are allowed to produce offsprings.
+The selected individuals enter the so-called mating pool and are allowed to produce offspring.
 These new solutions are derived by either creating modified copies of single strings&nbsp;("mutation") or by combining two strings to a new one&nbsp;("crossover", "recombination").
 Both search operators are usually randomized.
 This way, the list of solutions is filled again and the next iteration begins.
@@ -101,7 +101,7 @@ Instead, the goal is to solve optimization problems.
 This leads to the fact that any part of the simulation of the natural process will be abandoned if it is not useful for optimization or simply too complicate to implement.
 
 A historical example for when the aim of modeling nature closely does not help in optimization is the original selection method used in GAs:&nbsp;Fitness Proportionate Selection.
-Here, the expected number of offsprings of an individual is proportional to its fitness.
+Here, the expected number of offspring of an individual is proportional to its fitness.
 This sort of resembles the biological model idea of "fitness" in nature and natural selection.
 Yet, it has several ugly drawbacks and thus may not always be a good idea.
 The algorithm will produce entirely different results if, e.g., a constant offset is added to the fitness function, which does not change the nature of the optimization problem.
@@ -216,7 +216,7 @@ This means:
 Benchmarking is done on well-known instances of well-known benchmarking problems.
 If a new algorithm is developed, results should be reported which are meaningful to a large share of the research community.
 For example, most researchers may either already know what the Traveling Salesman Problem is or can find that out quickly.
-They can search for "Traveling Salesman Problem Benchmark" and will immediately find TSPLib, a benchmark dataset with known optimal results&nbsp;*(as of 2026, the original website <http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95> of TSPLib seems to be offline, but there are many other sites offering this dataset.)*.
+They can search for "Traveling Salesman Problem Benchmark" and will immediately find TSPLib, a benchmark dataset with known optimal results&nbsp;*(as of 2026, the original website <https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95> of TSPLib seems to be offline, but there are many other sites offering this dataset.)*.
 If a new algorithm is applied to the TSPLib instances, it is extremely easy to get a quick impression on how good the results are and to find literature about the state-of-the-art or potentially related works.
 If the new algorithm is applied to a problem from, say, laser optics, it will be significantly harder to judge whether it is good or not.
 
@@ -248,5 +248,5 @@ Accepting reasonably interesting negative results at conferences also creates mo
 ## Further Reading
 Excellent further reading on this topic are
 
-- Kenneth Sörensen, Metaheuristics -- The Metaphor Exposed, *International Transactions in Operational Research* 22(1):3--18, January 2015. doi:[10.1111/itor.12001](http://doi.org/10.1111/itor.12001).
-- Zbigniew Michalewicz, [The Emperor is Naked: Evolutionary Algorithms for Real-World Applications](http://cs.adelaide.edu.au/~zbyszek/Papers/essay1.pdf), *ACM Ubiquity,* November 2012, pages 1-13. doi:[10.1145/2390009.2399411](http://doi.org/10.1145/2390009.2399411).
+- Kenneth Sörensen, Metaheuristics -- The Metaphor Exposed, *International Transactions in Operational Research* 22(1):3--18, January 2015. doi:[10.1111/itor.12001](https://doi.org/10.1111/itor.12001).
+- Zbigniew Michalewicz, [The Emperor is Naked: Evolutionary Algorithms for Real-World Applications](https://cs.adelaide.edu.au/~zbyszek/Papers/essay1.pdf), *ACM Ubiquity,* November 2012, pages 1-13. doi:[10.1145/2390009.2399411](https://doi.org/10.1145/2390009.2399411).

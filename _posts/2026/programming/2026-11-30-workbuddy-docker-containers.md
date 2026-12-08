@@ -214,13 +214,13 @@ We will ask it put all the proof, description, maths, artifacts, and plots into 
 {% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_10.png" caption="The <a href='/workbuddy_cs/images/plot.py'>Python script</a> looks quite reasonable." id="workbuddy_cs_example_10" border="yes" %}
 {% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_11.png" caption="Now I ask WorkBuddy to write a summary document in LaTeX. I instruct it to include and explain everything that was done and to compile the LaTeX to PDF." id="workbuddy_cs_example_11" border="yes" %}
 {% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_12.png" caption="It even realizes the limitations of some LaTeX packages&hellip;" id="workbuddy_cs_example_12" border="yes" %}
-{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_13.png" caption="It creates the <a href='/workbuddy_cs/images/summary.tex'>LaTeX document</a> and presents me with the <a href='/workbuddy_cs/summary.pdf'>compiled result</a>." id="workbuddy_cs_example_13" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_13.png" caption="It creates the <a href='/workbuddy_cs/images/summary.tex'>LaTeX document</a> and presents me with the <a href='/workbuddy_cs/images/summary.pdf'>compiled result</a>." id="workbuddy_cs_example_13" border="yes" %}
 {% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_14.png" caption="Here are all the files that were generated during this session." id="workbuddy_cs_example_14" border="yes" %}
-{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_15.png" caption="This is the front page of the <a href='/workbuddy_cs/summary.pdf'>generated document</a>." id="workbuddy_cs_example_15" border="yes" %}
-{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_16.png" caption="A part of page 2 of the <a href='/workbuddy_cs/summary.pdf'>generated document</a>." id="workbuddy_cs_example_16" border="yes" %}
-{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_17.png" caption="A part of page 2 and 3 of the <a href='/workbuddy_cs/summary.pdf'>generated document</a>." id="workbuddy_cs_example_17" border="yes" %}
-{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_18.png" caption="A part of page 3 of the <a href='/workbuddy_cs/summary.pdf'>generated document</a>." id="workbuddy_cs_example_18" border="yes" %}
-{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_19.png" caption="The last page of the <a href='/workbuddy_cs/summary.pdf'>generated document</a>." id="workbuddy_cs_example_19" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_15.png" caption="This is the front page of the <a href='/workbuddy_cs/images/summary.pdf'>generated document</a>." id="workbuddy_cs_example_15" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_16.png" caption="A part of page 2 of the <a href='/workbuddy_cs/images/summary.pdf'>generated document</a>." id="workbuddy_cs_example_16" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_17.png" caption="A part of page 2 and 3 of the <a href='/workbuddy_cs/images/summary.pdf'>generated document</a>." id="workbuddy_cs_example_17" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_18.png" caption="A part of page 3 of the <a href='/workbuddy_cs/images/summary.pdf'>generated document</a>." id="workbuddy_cs_example_18" border="yes" %}
+{% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_19.png" caption="The last page of the <a href='/workbuddy_cs/images/summary.pdf'>generated document</a>." id="workbuddy_cs_example_19" border="yes" %}
 
 
 During the course of the example, WorkBuddy created the following files:

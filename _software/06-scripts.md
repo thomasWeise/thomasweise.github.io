@@ -8,7 +8,7 @@ tags: ["bash", "linux", "docker"]
 last_modified_at: 2026-11-23
 ---
 
-This is a collection of {% include taglink.liquid tag="bash" %} scripts for [Ubuntu]([Ubuntu](https://ubuntu.com)) {% include taglink.liquid tag="linux" %} that I use to make my day-to-day work easier.
+This is a collection of {% include taglink.liquid tag="bash" %} scripts for [Ubuntu](https://ubuntu.com) {% include taglink.liquid tag="linux" %} that I use to make my day-to-day work easier.
 Nothing special, just some scripts, for, e.g.,
 [deleting]({%- post_url 2026/programming/2026-03-08-deleting-empty-files-linux -%}) empty files and directories,
 [downloading]({%- post_url 2026/programming/2026-03-17-downloading-files -%}) files until success,

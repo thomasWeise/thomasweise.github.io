@@ -18,7 +18,7 @@ Here I provide the little {% include taglink.liquid tag="bash" %} script [`findN
 It takes the path to a file as argument.
 It then searches the file for characters outside the ASCII range and prints where it found them.
 
-[Here](https://thomasweise.github.io/scripts/linux/findNonASCIIchars.sh) you can download this script and the complete collection of my personal scripts is available [here](http://thomasweise.github.io/scripts/scripts.tar.xz).
+[Here](https://thomasweise.github.io/scripts/linux/findNonASCIIchars.sh) you can download this script and the complete collection of my personal scripts is available [here](https://thomasweise.github.io/scripts/scripts.tar.xz).
 
 {% highlight bash %}
 {{download https://thomasweise.github.io/scripts/linux/findNonASCIIchars.sh}}

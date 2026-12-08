@@ -25,7 +25,7 @@ and create a <a href="https://en.wikipedia.org/wiki/LaTeX">LaTeX</a> or XHTML do
 Finally, we also
 implement a set of basic algorithms for solving TSPs.
 All of this is done under
-the *[GNU General Public License Version 3](http://www.gnu.org/meta/licenses/gpl-3.0-standalone.html)* (see document [LICENSE.md](http://github.com/thomasWeise/tspSuite/tree/master/LICENSE.md)).
+the *[GNU General Public License Version 3](https://www.gnu.org/meta/licenses/gpl-3.0-standalone.html)* (see document [LICENSE.md](https://github.com/thomasWeise/tspSuite/tree/master/LICENSE.md)).
 
 ## 2. The TSP
 The Traveling Salesperson Problem&nbsp;({% include taglink.liquid tag="TSP" %}) is one of  the oldest and most well-researched combinatorial problems in logistics planning and operations research as a whole. 
@@ -41,7 +41,7 @@ The former, the final solution quality obtained with a TSP solver, does not give
 ## 3. Contact
 If you have any questions or suggestions, please contact
 Prof. Dr. [Thomas Weise](https://thomasweise.github.io) (汤卫思教授) of the 
-School of Artificial Intelligence and Big Data ([人工智能与大数据学院](http://www.hfuu.edu.cn/aibd)) at
-[Hefei University](http://www.hfuu.edu.cn/english) ([合肥大学](http://www.hfuu.edu.cn)) in
+School of Artificial Intelligence and Big Data ([人工智能与大数据学院](https://www.hfuu.edu.cn/aibd)) at
+[Hefei University](https://www.hfuu.edu.cn/english) ([合肥大学](https://www.hfuu.edu.cn)) in
 Hefei, Anhui, China (中国安徽省合肥市) via
 email to [tweise@hfuu.edu.cn](mailto:tweise@hfuu.edu.cn) with CC to [tweise@ustc.edu.cn](mailto:tweise@ustc.edu.cn).

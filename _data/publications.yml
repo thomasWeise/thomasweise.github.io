@@ -257,7 +257,7 @@
   authors: ["zhao_rui", "liang_tianyu", "wu_zhize", "van_den_berg_daan", "thurer_matthias", "weise_thomas"]
   title: "Randomized Local Search on the 2D&nbsp;Rectangular Bin Packing Problem with Item Rotation"
   editors: ["li_xiaodong", "handl_julia"]
-  citation: "<em>Genetic and Evolutionary Computation Conference&nbsp;(<a href='http://gecco-2024.sigevo.org'>GECCO'2024</a>) Companion</em>, July 14-18, 2024, Melbourne, VIC, Australia, pages&nbsp;235&ndash;238. New York, NY, USA:&nbsp;ACM"
+  citation: "<em>Genetic and Evolutionary Computation Conference&nbsp;(<a href='https://gecco-2024.sigevo.org'>GECCO'2024</a>) Companion</em>, July 14-18, 2024, Melbourne, VIC, Australia, pages&nbsp;235&ndash;238. New York, NY, USA:&nbsp;ACM"
   doi: "10.1145/3638530.3654139"
   isbn: "979-8-4007-0495-6"
   type: "conference"
@@ -452,7 +452,7 @@
   thcpl: "B"
   index: ["EI"]
   issn: "2161-4393"
-  data: ["http://doi.org/10.5281/zenodo.5938816"]
+  data: ["https://doi.org/10.5281/zenodo.5938816"]
   dblp: "https://dblp.org/rec/conf/ijcnn/RanWW22.html"
   tags: ["object_detection", "benchmarking", "safety", "ai"]
 - key: "ZWHWSW2022DRETILSISMAS"
@@ -503,7 +503,7 @@
   issn: "1568-4946"
   index: ["SCIE", "EI"]
   if: 6.6
-  data: ["http://doi.org/10.5281/zenodo.3999174", "http://doi.org/10.5281/zenodo.3999187"]
+  data: ["https://doi.org/10.5281/zenodo.3999174", "https://doi.org/10.5281/zenodo.3999187"]
   dblp: "https://dblp.org/rec/journals/asc/WuWZXLW21.html"
   tags: ["object_detection", "remote_sensing", "ai"]
 - key: "XCWLWNCT2021SSMLCKLIE"
@@ -646,7 +646,7 @@
   if: 3.6
   index: ["SCIE", "EI"]
   issn: "2169-3536"
-  data: ["http://doi.org/10.5281/zenodo.3843229"]
+  data: ["https://doi.org/10.5281/zenodo.3843229"]
   rg: "343931719"
   dblp: "https://dblp.org/rec/journals/access/WuWWW20.html"
   tags: ["CNNs", "object_detection", "remote_sensing", "ai"]
@@ -679,7 +679,7 @@
   index: ["SCIE", "EI"]
   if: 6.6
   data: ["https://doi.org/10.5281/zenodo.1256883"]
-  code: ["http://github.com/thomasWeise/BBDOB_W_Model"]
+  code: ["https://github.com/thomasWeise/BBDOB_W_Model"]
   dblp: "https://dblp.org/rec/journals/asc/WeiseCLW20.html"
   tags: ["wmodel", "benchmarking", "aitoa-code", "local_search", "FFA", "discrete_optimization", "bitstrings"]
 - key: "TZCWZ2020AIRMFMTMCB"
@@ -786,7 +786,7 @@
   issn: "1568-4946"
   index: ["SCIE", "EI"]
   if: 6.6
-  code: ["http://optimizationBenchmarking.github.io", "https://github.com/optimizationBenchmarking"]
+  code: ["https://optimizationBenchmarking.github.io", "https://github.com/optimizationBenchmarking"]
   dblp: "https://dblp.org/rec/journals/asc/WeiseWQLT18.html"
   tags: ["TSP", "logistics", "MaxSat", "benchmarking", "optimizationBenchmarking", "TSPSuit", "ACO", "EAs", "local_search", "tabu_search", "or"]
 - key: "RZCEGJKLLMOPSTWWWWZ2018WAP"
@@ -828,7 +828,7 @@
   caai: "C"
   thcpl: "B"
   index: ["EI"]
-  code: ["http://github.com/thomasWeise/BBDOB_W_Model"]
+  code: ["https://github.com/thomasWeise/BBDOB_W_Model"]
   dblp: "https://dblp.org/rec/conf/gecco/0001W18.html"
   tags: ["discrete_optimization", "wmodel", "bitstrings", "benchmarking"]
 - key: "UWAL2018AGPIGFDOP"
@@ -869,7 +869,7 @@
   year: 2017
   month: 7
   index: ["EI"]
-  code: ["http://optimizationBenchmarking.github.io", "https://github.com/optimizationBenchmarking"]
+  code: ["https://optimizationBenchmarking.github.io", "https://github.com/optimizationBenchmarking"]
   dblp: "https://dblp.org/rec/conf/IEEEicci/Weise17.html"
   tags: ["TSPSuite", "benchmarking", "or", "logistics"]
 - key: "LWWQ2017CTLSWCAEHAFTTSP"
@@ -1217,7 +1217,7 @@
   index: ["SCIE", "EI"]
   issn: "0925-2312"
   dblp: "https://dblp.org/rec/journals/ijon/WangTWTY14.html"
-  url: ["http://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___home.ustc.edu.cn__wuyou308_doc_mogp.pdf"]
+  url: ["https://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___home.ustc.edu.cn__wuyou308_doc_mogp.pdf"]
   gpbib: "Wang_2013_Neurocomputing"
   tags: ["GP", "classification", "ai"]
 - key: "SW2013AIAFTV"
@@ -1628,7 +1628,7 @@
   year: 2010
   month: 7
   index: ["EI"]
-  url: ["http://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___www.it-weise.de_documents_files_WC2010EDMAFRBATBC.pdf"]
+  url: ["https://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___www.it-weise.de_documents_files_WC2010EDMAFRBATBC.pdf"]
   dblp: "https://dblp.org/rec/conf/IEEEicci/WeiseC10.html"
   gpbib: "Weise_2010_ICCI"
   tag: ["GP", "classification", "LNCS"]
@@ -1644,7 +1644,7 @@
   index: ["EI"]
   rg: "224182124"
   dblp: "https://dblp.org/rec/conf/IEEEicci/WangTWTY10.html"
-  url: ["http://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___www.it-weise.de_documents_files_WTWTY2010UGPTEDRFCIFDS.pdf"]
+  url: ["https://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___www.it-weise.de_documents_files_WTWTY2010UGPTEDRFCIFDS.pdf"]
   gpbib: "wang_2010_ICCI"
   tag: ["GP", "classification", "LNCS", "finance"]
 - key: "WWZKSSWZZ2010POCIAIFDSOPPIII"
@@ -1727,7 +1727,7 @@
   year: 2009
   month: 6
   index: ["EI"]
-  url: ["http://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___www.it-weise.de_documents_files_WZ2009EDAWGPE.pdf"]
+  url: ["https://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___www.it-weise.de_documents_files_WZ2009EDAWGPE.pdf"]
   dblp: "https://dblp.org/rec/conf/gecco/WeiseZ09.html"
   gpbib: "WeiseZ_2009_GEC"
   tags: ["GP", "algorithm_synthesis", "distributed_systems", "ai", "metaheuristics"]
@@ -1771,7 +1771,7 @@
   year: 2009
   month: 5
   type: "thesis"
-  url: ["https://urn.fi/urn:nbn:de:hebis:34-2009051127217", "http://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/https___kobra.bibliothek.uni-kassel.de_bitstream_urn_nbn_de_hebis_34-2009051127217_3_DissertationThomasWeise.pdf"]
+  url: ["https://urn.fi/urn:nbn:de:hebis:34-2009051127217", "https://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/https___kobra.bibliothek.uni-kassel.de_bitstream_urn_nbn_de_hebis_34-2009051127217_3_DissertationThomasWeise.pdf"]
   gpbib: "Weise_thesis"
   tags: ["GP", "algorithm_synthesis", "distributed_systems", "ai", "metaheuristics"]
 - key: "WZCN2009WIOD"
@@ -1812,7 +1812,7 @@
   if: 1.3
   cas: 4
   rg: "220606389"
-  url: ["http://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___www.it-weise.de_documents_files_WZKG2009DGPFz.pdf"]
+  url: ["https://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___www.it-weise.de_documents_files_WZKG2009DGPFz.pdf"]
   dblp: "https://dblp.org/rec/journals/ijcia/WeiseZKG09.html"
   gpbib: "Weise_2009_IJCIA"
   tags: ["GP", "algorithm_synthesis", "ai", "metaheuristics"]
@@ -1867,7 +1867,7 @@
   month: 12
   index: ["EI"]
   rg: "225122768"
-  url: ["http://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___www.it-weise.de_documents_files_ZW2008CSE.pdf"]
+  url: ["https://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___www.it-weise.de_documents_files_ZW2008CSE.pdf"]
   gpbib: "Zapf_2008_IWSOS"
   dblp: "https://dblp.org/rec/conf/iwsos/ZapfW08.html"
   tags: ["GP", "algorithm_synthesis", "distributed_systems", "ai", "metaheuristics"]
@@ -1877,7 +1877,7 @@
   citation: "<em>6th&nbsp;European Workshop on Multi-Agent Systems&nbsp;(EUMAS'2008),</em> December 18-19, 2008, Bath, UK"
   type: "conference"
   rg: "36410535"
-  url: ["http://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___www.it-weise.de_documents_files_ZW2008AOEETDSS.pdf"]
+  url: ["https://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___www.it-weise.de_documents_files_ZW2008AOEETDSS.pdf"]
   gpbib: "Zapf_2008_eumas"
   tags: ["GP", "algorithm_synthesis", "distributed_systems", "ai", "metaheuristics"]
 - key: "BWG2008GSDFMR"
@@ -1964,7 +1964,7 @@
   authors: ["zapf_michael", "weise_thomas"]
   title: "Offline Emergence Engineering For Agent Societies"
   citation: "<em>5th&nbsp;European Workshop on Multi-Agent Systems&nbsp;(EUMAS'2007),</em> December 14, 2007, Hammamet, Tunesia"
-  url: ["https://kobra.uni-kassel.de/handle/123456789/2007120719844", "http://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___www.it-weise.de_documents_files_ZW2007EUMASTR.pdf"]
+  url: ["https://kobra.uni-kassel.de/handle/123456789/2007120719844", "https://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___www.it-weise.de_documents_files_ZW2007EUMASTR.pdf"]
   type: "conference"
   year: 2007
   month: 12
@@ -1982,7 +1982,7 @@
   month: 12
   index: ["EI"]
   dblp: "https://dblp.org/rec/conf/bionetics/WeiseZG07.html"
-  url: ["http://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___www.it-weise.de_documents_files_WZG2007RBGP.pdf"]
+  url: ["https://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___www.it-weise.de_documents_files_WZG2007RBGP.pdf"]
   gpbib: "WZG2007DGPFi"
   tags: ["GP", "algorithm_synthesis", "distributed_systems", "ai", "metaheuristics"]
 - key: "WZKG2007GPMMDD"
@@ -2022,7 +2022,7 @@
   type: "conference"
   year: 2007
   month: 4
-  url: ["http://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___www.it-weise.de_documents_files_WGB2007DGPFb.pdf"]
+  url: ["https://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___www.it-weise.de_documents_files_WGB2007DGPFb.pdf"]
   dblp: "https://dblp.org/rec/conf/icannga/WeiseGB07.html"
   gpbib: "WGB2007DGPFb"
   tags: ["GP", "algorithm_synthesis", "distributed_systems", "ai", "metaheuristics"]
@@ -2043,7 +2043,7 @@
   title: "DGPF &mdash; An Adaptable Framework for Distributed Multi-Objective Search Algorithms Applied to the Genetic Programming of Sensor Networks"
   citation: "<em>2nd&nbsp;International Conference on Bioinspired Optimization Methods and their Applications&nbsp;(BIOMA'2006),</em> October 9-10, 2006, Ljubljana, Slovenia, pages&nbsp;157&ndash;166"
   isbn: "9616303813"
-  url: ["http://bioma.ijs.si/BIOMA2006Proceedings.pdf", "http://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___www.it-weise.de_documents_files_WG2006DGPFc.pdf"]
+  url: ["https://bioma.ijs.si/BIOMA2006Proceedings.pdf", "https://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___www.it-weise.de_documents_files_WG2006DGPFc.pdf"]
   type: "conference"
   year: 2006
   month: 10
@@ -2065,7 +2065,7 @@
   authors: ["weise_thomas", "geihs_kurt"]
   title: "Genetic Programming Techniques for Sensor Networks"
   citation: 'Tagungsband:&nbsp;5.&nbsp;GI/ITG&nbsp;KuVS Fachgesprächs “Drahtlose Sensornetze”,</em> July 17-18, 2006, Stuttgart, Germany, pages&nbsp;21&ndash;25'
-  url: ["http://elib.uni-stuttgart.de/opus/volltexte/2006/2838", "http://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___dgpf.sourceforge.net_documents_006-2006-07-17-kuvs_paper.pdf"]
+  url: ["https://elib.uni-stuttgart.de/opus/volltexte/2006/2838", "https://gpbib.cs.ucl.ac.uk/cache/cache/.hidden_13-jun_902516423/http___dgpf.sourceforge.net_documents_006-2006-07-17-kuvs_paper.pdf"]
   type: "conference"
   year: 2006
   month: 7

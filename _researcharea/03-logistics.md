@@ -30,7 +30,7 @@ The schedule should be both efficient (with a low overall travel distance) and f
 
 ## Arc Routing Problems
 Arc Routing Problems are logistic planning problems where the goal is to find optimal routes for vehicles that need to visit certain streets which require some treatment.
-In Capacitated Arc Routing Problems&nbsp;({% include taglink.liquid tag="CARP" tag_text="CARPs" %}), the vehicles are initially located at a single depot and have to deliversome product (such as salt or mail) to the roads.
+In Capacitated Arc Routing Problems&nbsp;({% include taglink.liquid tag="CARP" tag_text="CARPs" %}), the vehicles are initially located at a single depot and have to deliver some product (such as salt or mail) to the roads.
 This product is available at the depot at a sufficient amount.
 The vehicles are limited in their capacity, i.e., the amount of product that they can transport.
 Traversing any road takes a certain time (cost) and the goal is to find tours of minimum cost that satisfy all requirements.

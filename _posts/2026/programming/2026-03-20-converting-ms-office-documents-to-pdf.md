@@ -22,7 +22,7 @@ In that case, an appropriate error message is printed.
 You can install LibreOffice via `sudo apt-get install libreoffice`.
 The script will also fail with an error if either the input file does not exist or if the expected output file is not produced for some reason.
 
-[Here](https://thomasweise.github.io/scripts/linux/office2pdf.sh) you can download this script and the complete collection of my personal scripts is available [here](http://thomasweise.github.io/scripts/scripts.tar.xz).
+[Here](https://thomasweise.github.io/scripts/linux/office2pdf.sh) you can download this script and the complete collection of my personal scripts is available [here](https://thomasweise.github.io/scripts/scripts.tar.xz).
 In that collection, there also is a script [`convertTo.sh`](https://thomasweise.github.io/scripts/linux/convertTo.sh), which bundles different conversion scripts between different formats.
 It decides based on the file extensions which scripts to use&nbsp;(or fails if no fitting script is available).
 Another related script is [`office2pdf.sh`]({%- post_url 2026/programming/2026-03-23-converting-vector-graphics-formats -%}).

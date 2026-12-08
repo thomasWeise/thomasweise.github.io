@@ -33,14 +33,14 @@ I have taught courses at both undergraduate and graduate level and at different 
 - Where:&nbsp;[Hefei University](https://www.hfuu.edu.cn/english)&nbsp;{%- include lang.liquid text="合肥大学" url="https://www.hfuu.edu.cn" %}
   - When:&nbsp;Summer Semester 2017
   - Level:&nbsp;Undergraduate
-- Where:&nbsp;University of Science and Technology of China&nbsp;([USTC](http://en.ustc.edu.cn), {% include lang.liquid text="中国科学技术大学" url="http://www.ustc.edu.cn" nowrap=true -%})
+- Where:&nbsp;University of Science and Technology of China&nbsp;([USTC](https://en.ustc.edu.cn), {% include lang.liquid text="中国科学技术大学" url="https://www.ustc.edu.cn" nowrap=true -%})
   - When:&nbsp;Summer Semesters 2012, 2013, 2014, 2015, 2016
   - Level:&nbsp;Graduate
 - Language:&nbsp;English
 - Tags:&nbsp;{%- include taglink.liquid tag="distributedsystems" class="pubtag" only_link=true %}
 
 ## Practical Optimization Algorithm Design&nbsp;(<span lang="zh-Hans">实用算法设计</span>)
-- Where:&nbsp;University of Science and Technology of China&nbsp;([USTC](http://en.ustc.edu.cn), {% include lang.liquid text="中国科学技术大学" url="http://www.ustc.edu.cn" nowrap=true -%})
+- Where:&nbsp;University of Science and Technology of China&nbsp;([USTC](https://en.ustc.edu.cn), {% include lang.liquid text="中国科学技术大学" url="https://www.ustc.edu.cn" nowrap=true -%})
 - When:&nbsp;Winter Semesters 2010/2011, 2011/2012, 2012/2013, 2013/2014, 2014/2015, 2015/2016
 - Level:&nbsp;Graduate
 - Language:&nbsp;English
@@ -48,14 +48,14 @@ I have taught courses at both undergraduate and graduate level and at different 
 
 ## Evolutionary Computation &mdash; Theory and Application&nbsp;(<span lang="zh-Hans">演化计算理论与应用</span>)
 - Held together with {% include person.liquid person="tang_ke" %}
-- Where:&nbsp;University of Science and Technology of China&nbsp;([USTC](http://en.ustc.edu.cn)
+- Where:&nbsp;University of Science and Technology of China&nbsp;([USTC](https://en.ustc.edu.cn)
 - When:&nbsp;Winter Semesters 2013/2014, 2014/2015, 2015/2016, 2016/2017
 - Level:&nbsp;Undergraduate
 - Language:&nbsp;English (my part)
 - Tags:&nbsp;{%- include taglink.liquid tag="optimization" class="pubtag" only_link=true %}, {% include taglink.liquid tag="metaheuristics" class="pubtag" only_link=true %}, {% include taglink.liquid tag="EAs" class="pubtag" only_link=true %}, {% include taglink.liquid tag="EC" class="pubtag" only_link=true %}
 
 ## Distributed Operating Systems&nbsp;(<span lang="zh-Hans">高级操作系统</span>)
-- Where:&nbsp;University of Science and Technology of China&nbsp;([USTC](http://en.ustc.edu.cn), {% include lang.liquid text="中国科学技术大学" url="http://www.ustc.edu.cn" nowrap=true -%})
+- Where:&nbsp;University of Science and Technology of China&nbsp;([USTC](https://en.ustc.edu.cn), {% include lang.liquid text="中国科学技术大学" url="https://www.ustc.edu.cn" nowrap=true -%})
 - When:&nbsp;Summer Semester 2010
 - Level:&nbsp;Graduate
 - Language:&nbsp;English

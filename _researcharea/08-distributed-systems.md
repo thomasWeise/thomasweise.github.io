@@ -9,7 +9,7 @@ last_modified_at: 2026-03-16
 ---
 
 Distributed systems comprise a wide range of interacting components, such as computer networks, network applications, or multi-agent systems.
-Since I did my PhD at the [Distributed Systems Group](http://www.uni-kassel.de/eecs/vs) of  the [University of Kassel](http://www.uni-kassel.de) (德国卡塞尔大学), naturally, this is also one of my research interests.
+Since I did my PhD at the [Distributed Systems Group](https://www.uni-kassel.de/eecs/vs) of  the [University of Kassel](https://www.uni-kassel.de) (德国卡塞尔大学), naturally, this is also one of my research interests.
  
 {% assign ds=site.data.publications | where_exp: "item", "item.tags contains 'distributed_systems'" -%}
 

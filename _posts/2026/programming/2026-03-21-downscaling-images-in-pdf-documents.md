@@ -25,7 +25,7 @@ In that case, an appropriate error message is printed.
 You can install GhostScript via `sudo apt-get install ghostscript`.
 The script will also fail with an error if either the input file does not exist or if the expected output file is not produced for some reason. 
 
-[Here](https://thomasweise.github.io/scripts/linux/scalePdf.sh) you can download this script and the complete collection of my personal scripts is available [here](http://thomasweise.github.io/scripts/scripts.tar.xz).
+[Here](https://thomasweise.github.io/scripts/linux/scalePdf.sh) you can download this script and the complete collection of my personal scripts is available [here](https://thomasweise.github.io/scripts/scripts.tar.xz).
 
 {% highlight bash %}
 {{download https://thomasweise.github.io/scripts/linux/scalePdf.sh}}

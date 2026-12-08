@@ -43,10 +43,10 @@ After completing the first set of steps, you **need to reboot** your system.
 {% endhighlight %}
 
 Reading the scripts, you will notice some inconsistencies.
-For example, the registry mirrors stored for the rootfull daemon and for the rootless one are different.
+For example, the registry mirrors stored for the rootful daemon and for the rootless one are different.
 Well, this is the order of the commands I executed.
 It worked.
-And the rootfull daemon won't be used anymore after we switched to rootless anymore, so who cares. 
+And the rootful daemon won't be used anymore after we switched to rootless anymore, so who cares. 
 So I will not uninstall everything to try again with different commands&hellip;
 
 Anyway.

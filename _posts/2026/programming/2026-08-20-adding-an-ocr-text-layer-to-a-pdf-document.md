@@ -41,7 +41,7 @@ It takes as parameters
 - OPTIONAL: The path to the destination document&nbsp;(default: `_ocr` is added to the source name).
 - OPTIONAL: The languages/scripts to be used&nbsp;(default: all languages/scripts available to Tesseract). 
 
-[Here](https://thomasweise.github.io/scripts/linux/pdfAddOcrLayer.sh) you can download this script and the complete collection of my personal scripts is available [here](http://thomasweise.github.io/scripts/scripts.tar.xz).
+[Here](https://thomasweise.github.io/scripts/linux/pdfAddOcrLayer.sh) you can download this script and the complete collection of my personal scripts is available [here](https://thomasweise.github.io/scripts/scripts.tar.xz).
 
 {% highlight bash %}
 {{download https://thomasweise.github.io/scripts/linux/pdfAddOcrLayer.sh}}

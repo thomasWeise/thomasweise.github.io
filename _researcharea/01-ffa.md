@@ -77,7 +77,7 @@ This odd approach to optimization deserves some more analysis.
 {% include tag_posts.liquid tag="FFA" %}
 
 ## Publications
-[Here](talks/ffa.pdf) you can find a [talk](talks/ffa.pdf) introducing FFA from the perspective of invariance properties.
+[Here](/talks/ffa.pdf) you can find a [talk](/talks/ffa.pdf) introducing FFA from the perspective of invariance properties.
 
 ### Core Papers
 {::nomarkdown}{%- assign papers="WWLCL2023FFAOWBFGSCBE,WWLC2021FFAMOAIUBTOTOFV,WWWTDY2014FFA" | split: "," -%}{%- include publications.liquid papers=papers shorter=true -%}{:/}
