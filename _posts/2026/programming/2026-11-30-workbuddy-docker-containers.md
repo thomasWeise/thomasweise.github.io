@@ -1,7 +1,7 @@
 ---
 title: "WorkBuddy in Docker Containers"
 date: 2026-11-30
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-09
 tags: ["linux", "bash", "docker", "ai" ]
 toc: true
 use_math: true
@@ -12,14 +12,16 @@ images: ["workbuddy_sign_in_1", "workbuddy_sign_in_2", "workbuddy_sign_in_3", "w
 From its name it sounds as if it might be intended mainly for work and office stuff, but it can be used for almost arbitrary tasks, including programming.
 Here I present two dockerized images, one containing the [plain agent](/workbuddy_plain) and one with a [computer science toolchain](/workbuddy_cs).
 Putting WorkBuddy into a Docker container has two advantages:
-*(1)*&nbsp;You can run it in isolation from your system, while still having full access to its features and GUI.
-*(2)*&nbsp;You can use a pre-defined setup with different pre-configured tool chains installed and ready-to-use in one container, without the need to do complex setup and installation processes on your own system.
+*(1)*&nbsp;You can use a pre-defined setup with different pre-configured tool chains installed and ready-to-use in one container, without the need to do complex setup and installation processes on your own system.
+*(2)*&nbsp;You can run it in isolation from your system, while still having full access to its features and GUI.
 As proof of concept, below will [show how](#33-using-the-workbuddy-cs-image) we can use the container with the computer science tool chain to do a mathematical proof, write a Python programm showing a corresponding plot, then include the proof and the plot into a LaTeX document and compile it to PDF.
 It is surprising how much one can achieve with just a few instructions written in plain English.
 The only software you need to have installed in order to run this is an installation of [Docker]({%- post_url 2026/programming/2026-11-17-installing-rootless-docker-on-ubuntu-in-china -%}) on a [Ubuntu](https://ubuntu.com) or Ubuntu-compatible {% include taglink.liquid tag="linux" %}&nbsp;(other [Debian](https://www.debian.org) derivatives should work, too, but I am not sure).
 You can then download and execute the container via the runner script, e.g., [`workbuddy_cs_run.sh`](/workbuddy_cs/workbuddy_cs_run.sh) for the computer science tool chain, and you are ready to go.
 
-**This project is not affiliated with or supported by Tencent or WorkBuddy. Unofficial Docker image; not endorsed or supported by Tencent or WorkBuddy.**
+**This project is not affiliated with or supported by Tencent or WorkBuddy.
+It is an unofficial Docker image.
+It is not endorsed or supported by Tencent or WorkBuddy.**
 
 
 ## 1. Background
@@ -30,9 +32,8 @@ It is a bit tricky to download and installation requires some prerequisites, but
 
 
 ### 1.1. WorkBuddy under Linux
-In Linux, WorkBuddy will then run in a Chrome sandbox.
-It can execute commands and perform tasks by launching more sandboxed processes.
-Depending on what tasks you want it to do, you would to install additional standard software packages.
+WorkBuddy can execute commands and perform tasks by launching sandboxed processes.
+Depending on what tasks you want it to do, you would have to install additional standard software packages.
 For example, if you want to compile [LaTeX](https://www.latex-project.org) documents, you could install [TeX Live](https://tug.org/texlive).
 If you want it to run [Java](https://www.java.com) programs, you would install an [OpenJDK](https://openjdk.org) and maybe [Maven](https://maven.apache.org) for package management. 
 
@@ -40,24 +41,27 @@ If you want it to run [Java](https://www.java.com) programs, you would install a
 ### 1.2. WorkBuddy in a Docker Image: The Two Advantages
 Here we choose a different way:
 We put WorkBuddy into a [Docker](https://www.docker.com) container.
-We can then run this container, e.g., in [rootless Docker]({%- post_url 2026/programming/2026-11-17-installing-rootless-docker-on-ubuntu-in-china -%}).
-This has two advantages:
+This container is intended for being run by [rootless Docker]({%- post_url 2026/programming/2026-11-17-installing-rootless-docker-on-ubuntu-in-china -%}).
+This setup has two advantages:
 
-1. The only data that the {% include taglink.liquid tag="ai" %} agent can see and change directly are what is on the screen&nbsp;(to which it needs access in order to show its own window) and what is in a single directory that we mount into the container.
-   The agent runs in a sandbox executed by a non-root user inside a Docker container which runs in a (ideally non-root) Docker daemon.
-   This offers multiple layers of protection against errors.
-   (That being said, we had to weaken the *inner* sandbox a little bit as [explained in the documentation](/workbuddy_plain) to make it work in the graphics environment, but there should still be a strong isolation from your system.)
-2. We can provide a containerized installation with many tools in a consistent setup.
-   This setup is separate from our original system.
-   So if we need to install many things and link systems together in a complex way, this all is part of the image.
-   Imagine that you need to set up maybe six or seven tools and then install packages for these tools via dedicated package managers, maybe configure mirrors, maybe set environment variables, maybe run activation scripts etc.
-   All of this would normally happen on your productive system, cluttering your normal setup with lots of intertwined stuff.
-   However, if we put all of this into an image, then you do not need to do any of that.
-   The image is created via a [GitHub action](https://docs.github.com/en/actions) every time when I update it.
-   All the software is inside and it is consistent.
-   Even complex setups cannot soup over into your actual systems' configuration.
+First, we can provide a containerized installation with many tools in a consistent setup.
+This setup is separate from our original system.
+So if we need to install many things and link systems together in a complex way, this all is part of the image.
+Imagine that you need to set up maybe six or seven tools and then install packages for these tools via dedicated package managers, maybe configure mirrors, maybe set environment variables, maybe run activation scripts etc.
+Our [computer science pipeline container](/workbuddy_cs), for example has over 30 additional scripts for setting things up besides the actual Dockerfile.
+All of this would normally happen on your productive system, cluttering your normal setup with lots of intertwined stuff.
+However, if we put all of this into an image, then you do not need to do any of that.
+The image is created via a [GitHub action](https://docs.github.com/en/actions) every time when I update it.
+All the software is inside and it is consistent.
+Even complex setups cannot soup over into your actual systems' configuration.
 
-Such an image only needs to be downloaded once.
+Second, the only data that the {% include taglink.liquid tag="ai" %} agent can see and change directly are what is on the screen&nbsp;(to which it needs access in order to show its own window) and what is in a single directory that we mount into the container.
+The agent's actions run in a sandbox executed by a non-root user inside a Docker container which runs in a (ideally non-root) Docker daemon.
+This offers multiple layers of protection against errors.
+That being said, we had to apply [several concessions](/workbuddy_plain) to things make it work in the Docker/graphics environment, so the additional protection is not *very* strong.
+But at least there should be a clearer isolation from your system.
+
+Such a Docker image only needs to be downloaded once.
 This happens automatically when you run it for the first time.
 After that, you have a complete WorkBuddy installation ready, isolated from your system and with many useful tools pre-installed.
 
@@ -131,9 +135,9 @@ In their core, both scripts of them have the following commands:
 xhost +local:docker
 
 docker run -it --rm \
-  --name workbuddy \
+  --name XXXIMAGEXXXX \
   --network host \
-  --cap-add SYS_ADMIN \
+  --shm-size=1g \
   -e DISPLAY=$DISPLAY \
   -v /tmp/.X11-unix:/tmp/.X11-unix \
   -v /path/to/folder/you/want/to/mount/into/image:/home/user/workbuddy-data \
@@ -142,7 +146,7 @@ docker run -it --rm \
   "ghcr.io/thomasweise/XXXIMAGEXXXX:latest"
 ```
 
-Here, `XXXIMAGEXXXX` has to be replaced with either [`workbuddy_plain`](/workbuddy_plain)  or [`workbuddy_cs`](/workbuddy_cs) .
+Here, `XXXIMAGEXXXX` has to be replaced (twice) with either [`workbuddy_plain`](/workbuddy_plain)  or [`workbuddy_cs`](/workbuddy_cs) .
 `/path/to/folder/you/want/to/mount/into/image` is a path to a directory that you want to mount into the image.
 This way, you can share data directly with the container.
 This directory should not point to anything important.
