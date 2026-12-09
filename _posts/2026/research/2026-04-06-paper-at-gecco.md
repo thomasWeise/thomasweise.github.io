@@ -21,7 +21,7 @@ There also are hard benchmarks, like the Trap function, which is similar to OneM
 
 ## Interesting New Findings
 In our new paper, we make some interesting findings:
-First, FFA is designed to be maximally explorative.
+First, FFA is designed to be maximally exploratory.
 We expected that it would produce a search that could never prematurely converge, a search that would keep exploring the search space forever.
 In the paper, we proof the exact conditions under which FFA can get stuck.
 We show that this might even happen in a very simple scenario:

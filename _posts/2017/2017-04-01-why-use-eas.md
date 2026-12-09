@@ -128,7 +128,7 @@ Expert users of EAs will be able to find good settings via rules-of-thumb and ex
 Do not use an EA if your problem does not fit to an EA.
 EAs are useless for online problems where you have only a few seconds or milliseconds to find an answer.
 Pure EAs are not suitable for large-scale problems with, say, 1000&nbsp;or more decision variables&nbsp;(with tricks you may make them feasible, but tricks are not easy for beginners).
-If a problem can already be solved to optimality in acceptable time by an integer linear programming method, then using an approximative metaheuristic is useless.
+If a problem can already be solved to optimality in acceptable time by an integer linear programming method, then using an approximate metaheuristic is useless.
 Other problems are better solved with other techniques such as hybrid Ant Colony Optimization.
 
 ### EAs are just not suitable for some problem types.

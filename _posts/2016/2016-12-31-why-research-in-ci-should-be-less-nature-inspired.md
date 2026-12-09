@@ -13,7 +13,7 @@ As a result, there is a growing number of specialized terminologies used in the 
 With this article, I would like to formulate my thoughts with the hope to contribute to a fruitful debate.
 
 ## Origin and Terminology
-Before getting to the core, let me first exemplarily summarize&nbsp;(quickly and coarsely) the terminology and origin surrounding two algorithms, one from the area of EC and one from SI.
+Before getting to the core, let me first by, way of example, summarize&nbsp;(quickly and coarsely) the terminology and origin surrounding two algorithms, one from the area of EC and one from SI.
 Like (almost) all metaheuristics, both are randomized algorithms.
 They involve a certain amount of randomness in at least some of their decisions, which allows for two independent executions with the same input data to discover different solutions.
 
@@ -147,7 +147,7 @@ A sufficiently short path discovered in reasonable time will do.
 If we could use ants to discover optimal round-trip paths starting at their nest, passing over several food sources and returning back, i.e., solving {% include taglink.liquid tag="TSP" tag_text="TSPs" -%}, this would mean that biological processes could solve $\mathcl{NP}$-hard problems in sub-exponential runtime -- and although this would be awesome, it seems unlikely.
 
 Indeed, ACO suffers from many problems when applied to optimization.
-One is the that the pheromone matrix is quadratic in size&nbsp;$n$ in the number of cities, which makes maintaining and updating it quite costly for large&nbsp;$n$.
+One is that the pheromone matrix is quadratic in size&nbsp;$n$ in the number of cities, which makes maintaining and updating it quite costly for large&nbsp;$n$.
 
 There is no reason to assume that being inspired by nature is enough to obtain better optimization methods than with purely mathematical approaches.
 Thus, teaching the "inspired-by-nature" theme to many PhD students may pull research into a wrong direction.

@@ -81,8 +81,8 @@ Workshop Publicity and International Liaison Co-Chairs:&nbsp;{% include person.l
 *The 14th International Conference on Intelligent Data Engineering and Automated Learning&nbsp;(IDEAL'2013),*, October 20-23, 2013, Hefei, Anhui, China.
 Hosted and organized by the USTC-Birmingham Joint Research Institute in Intelligent Computation and Its Applications&nbsp;(UBRI).
 General Chair:&nbsp;{% include person.liquid person="yao_xin" -%}.
-Programme Chair:&nbsp;{% include person.liquid person="yin_hujun" -%}.
-Programme Co-Chairs:&nbsp;{% include person.liquid person="tang_ke" -%}, {% include person.liquid person="gao_yang" -%}, {% include person.liquid person="klawonn_frank" -%}, {% include person.liquid person="lee_minho" -%}.
+Program Chair:&nbsp;{% include person.liquid person="yin_hujun" -%}.
+Program Co-Chairs:&nbsp;{% include person.liquid person="tang_ke" -%}, {% include person.liquid person="gao_yang" -%}, {% include person.liquid person="klawonn_frank" -%}, {% include person.liquid person="lee_minho" -%}.
 Publicity Co-Chairs:&nbsp;{% include person.liquid person="corchado_rodriguez_emilio_santiago" -%}, {% include person.liquid person="costa_jose_a" -%}, and {% include person.liquid person="weise_thomas" -%}.
 
 ## {% assign event = event | plus: 1 -%}{{- event -}}.&nbsp;SELP @ SSCI 2013

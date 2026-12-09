@@ -166,7 +166,7 @@ To get a perfect performance estimate, I suggest to not just apply&nbsp;$B$ on s
 Instead, I would apply&nbsp;$B$ to each instance&nbsp;$i_k$ in&nbsp;$I$ and get one performance factor&nbsp;$Z(M, i_k)$ for each of them.
 The reason is that different problem instances may have different runtime and machine requirements.
 A TSP instance with, say, 10&nbsp;cities may have a distance matrix that fully fits into the cache of a machine.
-This may not true for an instance with 10'000&nbsp;cities, and for an instance with 1'000'000&nbsp;cities, not even a permutation representing one solution to the TSP may fit into the cache.
+This may not be true for an instance with 10'000&nbsp;cities, and for an instance with 1'000'000&nbsp;cities, not even a permutation representing one solution to the TSP may fit into the cache.
 If we have one performance factor&nbsp;$Z(M, i_k)$ for each instance, created by runs of&nbsp;$B$ we can mitigate these influences as well.
 
 If&nbsp;$Z(M, i_k)$ is the runtime of our standardized benchmark algorithm&nbsp;$B$, we can now divide all runtimes measured for the algorithm&nbsp;$A$ on instance&nbsp;$i_k$&nbsp;(that we are actually interested in) by&nbsp;$Z(M, i_k)$.

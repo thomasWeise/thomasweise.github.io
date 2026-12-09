@@ -81,7 +81,7 @@ FRLS will follow the same path through the search space regardless whether optim
 
 ## Invariance under Permutation
 FFA is only suitable for objective functions that are discrete, i.e., that can be mapped to the natural numbers&nbsp;$\mathbb{N}$.
-Another injective mapping that can be applied to such functions are *permutations*.
+Another injective mapping that can be applied to such functions is *permutations*.
 Let's say that we have an objective function&nbsp;$f:\mathbb{X}\mapsto\{1,2,3,\dots,m\}$.
 Then we could create *any* permutation&nbsp;$\Pi$ of the first&nbsp;$m$ natural numbers and optimize&nbsp;$\Pi[f(x)]$ instead.
 And FRLS would still take the same path through the search space.

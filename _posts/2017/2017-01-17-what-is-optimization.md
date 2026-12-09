@@ -49,7 +49,7 @@ As first example, consider sorting a set of $n$&nbsp;numbers.
 This can be done in the scale of {::nomarkdown}$n\log{n}${:/}&nbsp;steps.
 As second example, assume that we have map with $e$&nbsp;streets and $v$&nbsp;intersections.
 We know how many cars can go on each street per minute.
-The maximum amount of cars which can drive from a source intersection&nbsp;$A$ to a target intersection&nbsp;$B$ can be determined using the Edmonds-Karp algorithm within a number of steps roughly proportional to&nbsp;{::nomarkdown}$v*e^2${:/}.
+The maximum number of cars which can drive from a source intersection&nbsp;$A$ to a target intersection&nbsp;$B$ can be determined using the Edmonds-Karp algorithm within a number of steps roughly proportional to&nbsp;{::nomarkdown}$v*e^2${:/}.
 
 Clearly, the number of steps we need to get the solution of these problems depends on their size&nbsp;(called scale).
 The more streets we have on the map, the longer it takes to find how many cars we can send from&nbsp;$A$ to&nbsp;$B$ per time unit.
@@ -104,7 +104,7 @@ We then simply have solutions of different quality, which we thus call candidate
 Even if we have a TSP with 10000&nbsp;cities, we actually can obtain one such solution very quickly.
 We can write down all $n$&nbsp;cities directly in the same order as in the problem specification.
 Or in random order.
-Although there is a tiny chance that these might already be the exact best-possible solution to the TSP, they very, very likely will be a very very bad (candidate) solutions.
+Although there is a tiny chance that these might already be the exact best-possible solution to the TSP, they very, very likely will be a very, very bad (candidate) solutions.
 We thus have established one though:
 We may not be able to guarantee to find the best possible solution for hard problems quickly, but we definitely can find some candidate solution.
 

@@ -79,7 +79,7 @@ I mainly want to offer this as a base image.
 On top of this image, we can build images that offer extended setups and tools.
 
 With [`workbuddy_cs`](/workbuddy_cs), for example, I plugged together a setup that should be able to write code in different programming languages ranging from [Python](/programmingWithPython) over `C` and `Rust` to `Java`.
-It also can create and prove theorems using [Lean](https://lean-lang.org) with a cached [mathlib4](https://github.com/leanprover-community/mathlib4).
+It can also create and prove theorems using [Lean](https://lean-lang.org) with a cached [mathlib4](https://github.com/leanprover-community/mathlib4).
 It also can write LaTeX documents and compile them to PDFs using its internal [TeX Live](https://tug.org/texlive).
 Finally, it has some additional tools just for good measures, such as some graphics programs and [LibreOffice](https://www.libreoffice.org).
 
@@ -153,7 +153,7 @@ The command provides the Docker container with access to your screen, which is n
 It also gives it your current system time.
 
 **Notice:** This simple execution command does **not** take care of storing WorkBuddy's session/history/configuration data in additional volumes.
-These data are stored a writable layer of the container.
+These data are stored in a writable layer of the container.
 If you move to another version of our images, that data will be lost.
 The scripts should be able to save the data properly and consistently.
 They should enable to move to new versions of the image without problems.
@@ -200,7 +200,7 @@ Now let's do a more advanced example, for which you need the (bigger) [`workbudd
 Only this image has the full computer science toolchain installed.
 We will ask WorkBuddy to prove that $1+x \leq \exp{x}$ for all&nbsp;$x\in\mathbb{R}$.
 We will ask it to draw the two functions into a diagram next to each other.
-We will ask it put all the proof, description, maths, artifacts, and plots into one LaTeX document and compile it to PDF.
+We will ask it to put all the proof, description, maths, artifacts, and plots into one LaTeX document and compile it to PDF.
 
 {% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_01.png" caption="We tell WorkBuddy to store all the artifacts into the folder that we mounted into its container. Then we give it the task to do the proof. For this, we advise it to use <a href='https://lean-lang.org'>Lean</a>, which is pre-installed in the image." id="workbuddy_cs_example_01" border="yes" %}
 {% include image.liquid src="/workbuddy_cs/images/workbuddy_cs_example_02.png" caption="WorkBuddy does this quickly. The text on the right-hand side is the Lean output, telling us that everything is OK. The Lean proof is in file <a href='/workbuddy_cs/images/proof.lean'>proof.lean</a>." id="workbuddy_cs_example_02" border="yes" %}
