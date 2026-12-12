@@ -1,7 +1,7 @@
 ---
 title: "What is optimization?"
 date: 2017-01-17
-last_modified_at: 2026-02-26
+last_modified_at: 2026-12-12
 tags: ["optimization", "metaheuristics", "TSP", "local_search", "EC"]
 use_math: true
 images: ["function_growth", "runtime_quality_tradeoff"]
