@@ -33,7 +33,8 @@ chmod +x workbuddy_cs_run.sh
 ```
 
 The script downloads the image, enables X11 access, creates the shared folder if needed, and starts WorkBuddy.
-The [host folder is mounted](/workbuddy_cs/#33-sharing-files-with-workbuddy) at `/workspace` inside the container.
+Replace `/path/to/shared/folder` with the host folder that you want to share with WorkBuddy.
+This [host folder is mounted](/workbuddy_cs/#33-sharing-files-with-workbuddy) at `/workspace` inside the container.
 The shortcut `/w` points to the same place.
 
 
